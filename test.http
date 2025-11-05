@@ -1,0 +1,50 @@
+### Query the workspace without RAG
+POST /v1/chat/completions
+Host: localhost:8000
+Content-Type: application/json
+
+{
+  "max_tokens": 4096,
+  "messages": [
+    {
+      "role": "system",
+      "content": "Reasoning: low.\n\nYou are a helpful assistant for the Contoso Pet Supply Store. You love pets and helping customers find the best products for their furry friends. Use the provided documents to answer customer questions about our products, services, and policies."
+    },
+    {
+      "role": "user", 
+      "content": "I need a new bed for my cat. Can you help me?"
+    }
+  ]
+}
+
+
+### Get the indexes
+GET /indexes
+Host: localhost:5000
+
+
+### Get the documents the index
+GET /indexes/store_index/documents
+Host: localhost:5000
+
+
+### Query with RAG
+POST /v1/chat/completions
+Host: localhost:5000
+Content-Type: application/json
+
+{
+  "index_name": "store_index",
+  "model": "gpt-oss-20b",
+  "max_tokens": 4096,
+  "messages": [
+    {
+      "role": "system",
+      "content": "Reasoning: low.\n\nYou are a helpful assistant for the Contoso Pet Supply Store. You love pets and helping customers find the best products for their furry friends. Use the provided documents to answer customer questions about our products, services, and policies."
+    },
+    {
+      "role": "user", 
+      "content": "I need a new bed for my cat. Can you help me?"
+    }
+  ]
+}

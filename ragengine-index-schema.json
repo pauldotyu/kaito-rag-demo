@@ -1,0 +1,13 @@
+{
+  "index_name": "store_index",
+  "documents": [
+    {
+      "text": "Product description",
+      "metadata": {
+        "author": "Contoso Pet Supply",
+        "category": "Product category",
+        "url": "http://store-ip/product/product-id"
+      }
+    }
+  ]
+}

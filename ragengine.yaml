@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gpt-oss-20b-config
+data:
+  inference_config.yaml: |
+    vllm:
+      gpu-memory-utilization: 0.82  # Controls GPU memory usage (0.0-1.0)
+---
+apiVersion: kaito.sh/v1beta1
+kind: Workspace
+metadata:
+  name: wks-gpt-oss-20b
+resource:
+  instanceType: Standard_NC24ads_A100_v4
+  labelSelector:
+    matchLabels:
+      apps: gpt-oss-20b
+inference:
+  preset:
+    name: gpt-oss-20b
+  config: gpt-oss-20b-config
+---
+apiVersion: kaito.sh/v1alpha1
+kind: RAGEngine
+metadata:
+  name: rag-gpt-oss-20b
+spec:
+  compute:
+    instanceType: Standard_D8ds_v6 # Standard_NC4as_T4_v3
+    labelSelector:
+      matchLabels:
+        apps: rag-gpt-oss-20b
+  embedding:
+    local:
+      modelID: BAAI/bge-small-en-v1.5
+  inferenceService:
+    url: http://wks-gpt-oss-20b/v1/chat/completions
+    contextWindowSize: 131072
